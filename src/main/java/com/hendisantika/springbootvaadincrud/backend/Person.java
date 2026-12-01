@@ -1,17 +1,15 @@
 package com.hendisantika.springbootvaadincrud.backend;
 
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.Temporal;
-import javax.persistence.TemporalType;
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Pattern;
-import javax.validation.constraints.Size;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import java.io.Serializable;
-import java.util.Date;
+import java.time.LocalDateTime;
 
 /**
  * Created by IntelliJ IDEA.
@@ -32,8 +30,7 @@ public class Person implements Serializable {
     // IDENTITY as the example has flyway in it and fixed schema in src/main/resources/db/migration
     private long id;
 
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date birthDay;
+    private LocalDateTime birthDay;
 
     @NotNull(message = "Name is required")
     @Size(min = 3, max = 50, message = "name must be longer than 3 and less than 40 characters")
@@ -58,11 +55,11 @@ public class Person implements Serializable {
         this.id = id;
     }
 
-    public Date getBirthDay() {
+    public LocalDateTime getBirthDay() {
         return birthDay;
     }
 
-    public void setBirthDay(Date birthDay) {
+    public void setBirthDay(LocalDateTime birthDay) {
         this.birthDay = birthDay;
     }
 
