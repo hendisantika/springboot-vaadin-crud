@@ -29,3 +29,14 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Vaadin ###
+src/main/frontend/generated/
+src/main/bundles/
+node_modules/
+package.json
+package-lock.json
+vite.config.ts
+vite.generated.ts
+tsconfig.json
+types.d.ts
